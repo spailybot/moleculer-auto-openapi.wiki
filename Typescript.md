@@ -1,3 +1,4 @@
+# 💻 Typescript
 ### Typing on other nodes
 To get only typings, you can include `@spailybot/moleculer-auto-openapi/index.d.ts` in your project .
 
