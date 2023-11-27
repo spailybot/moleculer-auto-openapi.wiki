@@ -1,0 +1,1 @@
+Welcome on the Frequently Asked Questions page
