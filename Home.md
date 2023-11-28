@@ -16,4 +16,4 @@ Furthermore, the `multiPartFileFieldName` setting allows you to set the **field 
 
 Importantly, if you set a limit in busboys in moleculer-web, either at the [route level](https://github.com/moleculerjs/moleculer-web/blob/ee81bda119be27e58ce83becff94fb70aaaecf09/examples/full/index.js#L198e) or at the [alias level](https://github.com/moleculerjs/moleculer-web/blob/ee81bda119be27e58ce83becff94fb70aaaecf09/examples/full/index.js#L187), and that limit is "1", then mixin will generate a single field, allowing you to upload one file. Else,it will generate an array of fields, facilitating the upload of multiple files.
 
-:information_source: _Remember, in the case of receiving multiple files, the action will be invoked separately for each file.
+:information_source: _Remember, in the case of receiving multiple files, the action will be invoked separately for each file._
