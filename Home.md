@@ -51,3 +51,20 @@ Below is an example of this usage:
 In this case, any tags defined in preceding configurations will be discarded. Only "myTag1" and "myTag2" will be used. 
 
 This behaviour is unique to the `tags` field and is not applicable to other settings within the 'openapi' object. Remember, configurations are merged following the order specified in the hierarchy, with configurations defined at higher levels (closer to the action) overriding those defined at lower levels.
+
+## Global Keys
+Some keys, like components, behave globally. These global keys can't be erased, and attempts to erase them will instead result in updates to the global object.
+
+```typescript
+{
+  openapi: {
+    components: {
+      schemas: {
+        mySchema: { /* schema details... */ }
+      }
+    }
+  }
+}
+```
+Modifying these global keys should be avoided as changes could result in unintended effects. These keys don't merge the way other configurations do, so a subsequent route could overwrite the changes made in the previous merge.
+Note: When dealing with components or other global keys, it is better to create another component with a different name instead of trying to modify a global one. This approach helps to prevent conflicts and unintended effects from the component being modified by subsequent configurations.
