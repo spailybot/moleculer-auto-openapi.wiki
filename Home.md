@@ -10,7 +10,9 @@ Feel free to use the **Table of Contents** on the right to navigate.
 ## File Upload
 When working with the file upload mechanism with `moleculer-web`, note that it uses the action parameters to send the file, which means you **cannot use the action's parameters** for other purposes in this case.
 
-However, there's a workaround. You can use `openapi.requestBody` to declare additional body content alongside the file. 
+However, there's workarounds :
+- You can specify params like other actions, and the params will be added with the file field . Pay attention to set all params **optional** else it will fail 
+- You can use `openapi.requestBody` to do the schema manually. 
 
 Furthermore, the `multiPartFileFieldName` setting allows you to set the **field name for the uploaded file**. However, this change is purely visual and does not impact the file received by the action. More details regarding this setting can be found [here](https://spailybot.github.io/moleculer-auto-openapi/types/index.OpenApiMixinSettings.html#:~:text=Optional-,multiPartFileFieldName,-%3F%3A%20string).
 
