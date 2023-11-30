@@ -23,7 +23,7 @@ graph LR
 Successively:
 - **Route:** After that, the route configuration comes into play.
 - **Alias:** Then comes the alias configuration, which can be used for setting up shortcuts or easier access.
-- **Service:** This allows for configuration settings specific to this service.
+- **Service:** This allows for configuration settings specific to this service. (not valid for the services holding OpenApi service and moleculer-web)
 - **Action:** The final layer of configuration is at the action level. Anything defined here will have the highest precedence.
 
 ## Using False to Block Previous Definitions 
