@@ -39,8 +39,9 @@ The `filterAliases` is a method in our service. This method matches to the type 
 
 In this example, `filterAliases` is defined to return aliases as it is.
 
-### Example with the aliases filtered based on the associated service name and presence of the "admin" parameter:
+### Example : Filtering by params
 
+Here, aliases are being filtered based on the presence of the 'admin' parameter in the context. If 'admin' param exists, it shows aliases for service named 'admin'.
 ```typescript
 {
     methods: {
@@ -51,10 +52,9 @@ In this example, `filterAliases` is defined to return aliases as it is.
 }
 ```
 
-In this example, we are filtering the aliases. If the 'admin' parameter is available in the context params, then the aliases which have service name as 'admin' are returned.
+### Example : Filtering by metas
 
-### Example with the aliases filtered based on the associated service name and the presence of "admin" in the metadata:
-
+In this example, the 'filterAliases' is checking if 'admin' exists in the metadata. If it does, it filters and shows aliases for service named 'admin'.
 ```typescript
 {
     methods: {
@@ -64,5 +64,3 @@ In this example, we are filtering the aliases. If the 'admin' parameter is avail
     } as ServiceMethods & { filterAliases: filterAliasesFn },
 }
 ```
-
-In this example, similar to the previous one, the aliases are being filtered. The difference here is the condition, where if 'admin' is present in the metadata, the aliases which have service name as 'admin' are returned.
