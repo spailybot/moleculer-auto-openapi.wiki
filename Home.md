@@ -41,12 +41,12 @@ In this example, `filterAliases` is defined to return aliases as it is.
 
 ### Example : Filtering by params
 
-Here, aliases are being filtered based on the presence of the 'admin' parameter in the context. If 'admin' param exists, it shows aliases for service named 'admin'.
+Here, aliases are being filtered based on the presence of the 'admin' parameter in the context. If 'admin' param exists, it shows all aliases including admin services; otherwise, it excludes the 'admin' service.
 ```typescript
 {
     methods: {
-        filterAliases: (ctx: Context<OA_GENERATE_DOCS_INPUT & {admin?:string}>, aliases: Array<Alias>): Array<Alias> => {
-            return aliases.filter(alias => ctx.params?.admin !== undefined ? alias.service?.name == "admin" : alias.service?.name == "admin")
+        filterAliases: (ctx: Context<OA_GENERATE_DOCS_INPUT & {admin?: string}>, aliases: Array<Alias>): Array<Alias> => {
+            return aliases.filter(alias => ctx.params?.admin !== undefined ? true : alias.service?.name !== "admin");
         }
     } as ServiceMethods & { filterAliases: filterAliasesFn },
 }
@@ -54,12 +54,12 @@ Here, aliases are being filtered based on the presence of the 'admin' parameter 
 
 ### Example : Filtering by metas
 
-In this example, the 'filterAliases' is checking if 'admin' exists in the metadata. If it does, it filters and shows aliases for service named 'admin'.
+In this example, `filterAliases` checks if `admin` exists in the metadata. If true, it displays all services; otherwise it filters out the `admin` service.
 ```typescript
 {
     methods: {
         filterAliases: (ctx: Context<OA_GENERATE_DOCS_INPUT, {admin?: boolean}>, aliases: Array<Alias>): Array<Alias> => {
-            return aliases.filter(alias => ctx.meta?.admin ? alias.service?.name == "admin" : alias.service?.name == "admin")
+            return aliases.filter(alias => ctx.meta?.admin ? true : alias.service?.name !== "admin");
         }
     } as ServiceMethods & { filterAliases: filterAliasesFn },
 }

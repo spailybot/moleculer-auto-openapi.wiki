@@ -91,3 +91,40 @@ params: {
     }
 }
 ```
+
+---
+
+## 4. OpenAPI 3.1 Example Normalization
+
+In OpenAPI 3.1, schema examples are defined as an array under `examples`. When you provide an `example` (singular) inside `$$oa` or via `$$example`, `moleculer-auto-openapi` automatically pluralizes and normalizes it to `examples: [value]` in the generated schema:
+
+```typescript
+params: {
+    apiKey: {
+        type: 'string',
+        $$oa: {
+            example: 'abc123xyz' // Generated schema: { type: 'string', examples: ['abc123xyz'] }
+        }
+    }
+}
+```
+
+---
+
+## 5. Suppressing or Overriding Schema Properties
+
+You can suppress properties generated from Fastest-Validator (such as long enum lists) by setting them to `undefined` inside `$$oa`:
+
+```typescript
+params: {
+    timezone: {
+        type: 'string',
+        enum: ['Europe/Paris', 'America/New_York', 'Asia/Tokyo', '...'], // Large enum in validator
+        $$oa: {
+            enum: undefined, // Suppresses enum output in OpenAPI docs
+            description: 'Valid IANA timezone',
+            example: 'Europe/Paris'
+        }
+    }
+}
+```
