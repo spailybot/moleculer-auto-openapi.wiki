@@ -7,6 +7,12 @@ Feel free to use the **Table of Contents** on the right to navigate.
 
 ---
 
+## OpenApiService configuration
+
+See [OpenApiService configuration](OpenApiService-configuration) for the full reference of the mixin settings, its overridable methods (`filterAliases`, `addMappers`) and how to configure the regeneration event throttle.
+
+---
+
 ## File Upload
 When using the file upload mechanism with `moleculer-web`, be aware that it uses action parameters to send the file. This means that you **cannot use action's parameters** for other purposes in this specific case.
 
